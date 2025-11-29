@@ -17,7 +17,7 @@ puppet var puppet_vel = Vector3()
 puppet var puppet_rot = Vector3()
 
 # Combat Variables
-enum State {IDLE, MOVE, ATTACK, HIT}
+enum State {IDLE, MOVE, ATTACK, HIT, CROUCH}
 var state = State.IDLE
 var anim_player: AnimationPlayer
 
@@ -206,10 +206,7 @@ func _physics_process(delta):
 
 	if is_master:
 		var input_dir = Vector2()
-		if Input.is_action_pressed("ui_up") or Input.is_action_pressed("mobile_up"):
-			input_dir.y -= 1
-		if Input.is_action_pressed("ui_down") or Input.is_action_pressed("mobile_down"):
-			input_dir.y += 1
+		# 2.5D Movement: Only Left/Right
 		if Input.is_action_pressed("ui_left") or Input.is_action_pressed("mobile_left"):
 			input_dir.x -= 1
 		if Input.is_action_pressed("ui_right") or Input.is_action_pressed("mobile_right"):
@@ -217,8 +214,17 @@ func _physics_process(delta):
 			
 		var jump = Input.is_action_just_pressed("ui_select") or Input.is_action_just_pressed("mobile_jump")
 		var attack = Input.is_action_just_pressed("ui_accept") or Input.is_action_just_pressed("mobile_punch") or Input.is_action_just_pressed("mobile_kick") or Input.is_action_just_pressed("mobile_special")
+		var crouch = Input.is_action_pressed("ui_down") or Input.is_action_pressed("mobile_down")
 		
-		set_input(input_dir, attack, jump)
+		set_input(input_dir, attack, jump, crouch)
+		
+		# Facing Logic
+		var opponent_node = find_opponent()
+		if opponent_node:
+			var target_pos = opponent_node.global_transform.origin
+			target_pos.y = global_transform.origin.y
+			look_at(target_pos, Vector3.UP)
+			# Enforce 90 degree rotation constraints if needed, but look_at should work for 3D models
 		
 	process_movement(delta)
 
@@ -243,8 +249,15 @@ func process_movement(delta):
 	var hvel = vel
 	hvel.y = 0
 	
+	# 2.5D: Zero out Z velocity
+	hvel.z = 0
+	
 	var target = dir
 	target *= MAX_SPEED
+	
+	# If crouching, stop movement
+	if state == State.CROUCH:
+		target = Vector3.ZERO
 	
 	var accel
 	if dir.dot(hvel) > 0:
@@ -271,10 +284,10 @@ func process_movement(delta):
 				if anim_player: anim_player.play("walk")
 			
 			if Vector2(dir.x, dir.z).length() > 0.1:
-				var target_angle = atan2(dir.x, dir.z)
-				rotation.y = lerp_angle(rotation.y, target_angle, 10 * delta)
+				# Facing is now handled by look_at opponent
+				pass
 		else:
-			if state != State.IDLE:
+			if state != State.IDLE and state != State.CROUCH:
 				state = State.IDLE
 				if anim_player: anim_player.play("idle")
 
@@ -284,12 +297,33 @@ remote func update_state(p_pos, p_vel, p_rot):
 	puppet_rot = p_rot
 
 # For AI to control
-func set_input(input_dir, attack, jump):
-	dir = Vector3(input_dir.x, 0, input_dir.y).normalized()
-	if jump and is_on_floor():
+func set_input(input_dir, attack, jump, crouch=false):
+	dir = Vector3(input_dir.x, 0, 0).normalized() # Ignore Z input
+	
+	if crouch:
+		if state != State.CROUCH and state != State.ATTACK and state != State.HIT:
+			state = State.CROUCH
+			# Play crouch anim if exists, else idle
+			if anim_player: anim_player.play("idle") 
+			# Optional: Reduce collision shape height here
+	elif state == State.CROUCH:
+		state = State.IDLE
+		
+	if jump and is_on_floor() and state != State.CROUCH:
 		vel.y = JUMP_SPEED
 	if attack:
 		try_attack()
+
+func find_opponent():
+	var parent = get_parent()
+	if parent:
+		if name == "1":
+			if parent.has_node("2"):
+				return parent.get_node("2")
+		elif name == "2":
+			if parent.has_node("1"):
+				return parent.get_node("1")
+	return null
 
 func try_attack():
 	if state == State.HIT: return

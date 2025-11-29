@@ -189,6 +189,22 @@ func change_asset(asset_id):
 						change_slot_mesh( slot_name , new_mesh )
 						current_assets[slot_name] = asset_id
 						
+						# Apply transform corrections
+						if equipped_clothing.has(slot_name):
+							var node = equipped_clothing[slot_name]
+							
+							# Rotation
+							if asset_dict.has("rotation"):
+								var rot_deg = asset_dict["rotation"]
+								node.rotation_degrees = rot_deg
+								print("DEBUG: Applied rotation correction: ", rot_deg)
+								
+							# Scale
+							if asset_dict.has("scale"):
+								var s = asset_dict["scale"]
+								node.scale = s
+								print("DEBUG: Applied scale correction: ", s)
+						
 						# Verify visibility
 						if equipped_clothing.has(slot_name):
 							var node = equipped_clothing[slot_name]
