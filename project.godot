@@ -14,7 +14,7 @@ _global_script_class_icons={
 
 [application]
 
-config/name="3D Character Editor with Wardrobe"
+config/name="fight"
 run/main_scene="res://gui/character_editor/Character_Editor.tscn"
 config/icon="res://icon.png"
 

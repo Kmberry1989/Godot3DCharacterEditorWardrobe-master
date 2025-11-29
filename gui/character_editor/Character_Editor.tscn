@@ -1,7 +1,6 @@
-[gd_scene load_steps=31 format=2]
+[gd_scene load_steps=30 format=2]
 
 [ext_resource path="res://src/character_editor/Character_Generator.gd" type="Script" id=1]
-[ext_resource path="res://fonts/Label_Big_Roboto.tres" type="DynamicFont" id=2]
 [ext_resource path="res://fonts/Button_medium_Roboto.tres" type="DynamicFont" id=3]
 [ext_resource path="res://characters/KyleUn.tscn" type="PackedScene" id=4]
 [ext_resource path="res://assets/lights/Demo_Lightning.tscn" type="PackedScene" id=5]
@@ -64,7 +63,6 @@ head_properties_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxConta
 torso_properties_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Torso_VBox/Torso_Properties")
 legs_properties_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Legs_VBox/Legs_Properties")
 feet_properties_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Feet_Body_VBox/Feet_Properties")
-
 hair_assets_gridcontainer_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxContainer/Assets_ScrollContainer/Assets_VBoxContainer/Head_Asset_Grid")
 torso_assets_gridcontainer_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxContainer/Assets_ScrollContainer/Assets_VBoxContainer/Torso_Asset_Grid")
 legs_assets_gridcontainer_path = NodePath("Character_Editor_Menu/MarginContainer/HBoxContainer/Assets_ScrollContainer/Assets_VBoxContainer/Legs_Asset_Grid")
@@ -137,9 +135,6 @@ size_flags_vertical = 3
 
 [node name="Head_VBox" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer"]
 margin_right = 410.0
-margin_bottom = 81.0
-
-
 
 [node name="Head_Properties" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Head_VBox"]
 visible = false
@@ -153,11 +148,9 @@ __meta__ = {
 }
 
 [node name="Torso_VBox" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer"]
-margin_top = 85.0
+margin_top = 4.0
 margin_right = 410.0
-margin_bottom = 166.0
-
-
+margin_bottom = 4.0
 
 [node name="Torso_Properties" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Torso_VBox"]
 visible = false
@@ -171,11 +164,9 @@ __meta__ = {
 }
 
 [node name="Legs_VBox" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer"]
-margin_top = 170.0
+margin_top = 8.0
 margin_right = 410.0
-margin_bottom = 251.0
-
-
+margin_bottom = 8.0
 
 [node name="Legs_Properties" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Legs_VBox"]
 visible = false
@@ -189,11 +180,9 @@ __meta__ = {
 }
 
 [node name="Feet_Body_VBox" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer"]
-margin_top = 255.0
+margin_top = 12.0
 margin_right = 410.0
-margin_bottom = 336.0
-
-
+margin_bottom = 12.0
 
 [node name="Feet_Properties" type="VBoxContainer" parent="Character_Editor_Menu/MarginContainer/HBoxContainer/Properties_ScrollContainer/VBoxContainer/Feet_Body_VBox"]
 visible = false
