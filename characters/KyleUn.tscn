@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=2]
+
+[ext_resource path="res://characters/base_actor/base_character.glb" type="PackedScene" id=1]
+[ext_resource path="res://src/character_editor/Actor_Mesh_Equipment.gd" type="Script" id=2]
+
+[node name="KyleUn" type="Spatial"]
+script = ExtResource( 2 )
+
+[node name="base_character" parent="." instance=ExtResource( 1 )]
+transform = Transform( -4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0 )
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
